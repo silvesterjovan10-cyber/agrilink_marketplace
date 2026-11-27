@@ -1,0 +1,19 @@
+{
+  "name": "agrilink-marketplace",
+  "version": "2.0.0",
+  "description": "AgriLink – Verified Farm Inputs Marketplace (MGT3151 Group 12)",
+  "homepage": "https://github.io",
+  "author": "Group 12 – Makerere University Business School (MUBS)",
+  "license": "MIT",
+  "engines": {
+    "node": "Not required (Static Web App)",
+    "browser": "Google Chrome >= 120, Microsoft Edge >= 120, Mozilla Firefox >= 120"
+  },
+  "technologies": {
+    "markup": "HTML5",
+    "styling": "CSS3",
+    "scripting": "JavaScript (ES6+)",
+    "storage": "Browser LocalStorage API"
+  },
+  "dependencies": {}
+}
