@@ -1,0 +1,79 @@
+{
+  "project": "AgriLink – Verified Farm Inputs Marketplace",
+  "disclaimer": "All accounts, phone numbers, batch codes, and transactions below are fictitious demo records for MGT3151 academic evaluation.",
+  "demoAccounts": [
+    {
+      "role": "Farmer",
+      "name": "Farmer1",
+      "password": "farmer123"
+    },
+    {
+      "role": "Admin / Dealer",
+      "name": "Admin1",
+      "password": "admin123"
+    }
+  ],
+  "products": [
+    {
+      "productId": "PROD-001",
+      "name": "Longe 5 Hybrid Maize Seed (2kg)",
+      "category": "Seeds",
+      "batchCode": "SEED-UG-2026-0042",
+      "status": "Genuine",
+      "priceUGX": 18000,
+      "dealer": "Mbale Agro-Inputs Hub"
+    },
+    {
+      "productId": "PROD-002",
+      "name": "NPK 17-17-17 Granular Fertiliser (50kg)",
+      "category": "Fertiliser",
+      "batchCode": "FERT-UG-2026-0118",
+      "status": "Genuine",
+      "priceUGX": 145000,
+      "dealer": "Eastern Farmers Supply Ltd"
+    },
+    {
+      "productId": "PROD-003",
+      "name": "Cypermethrin Crop Protectant (1L)",
+      "category": "Pesticide",
+      "batchCode": "PEST-UG-2026-0077",
+      "status": "Genuine",
+      "priceUGX": 32000,
+      "dealer": "Elgon Vet & Agro Care"
+    }
+  ],
+  "invalidTestCodes": [
+    {
+      "batchCode": "FAKE-123",
+      "expectedOutcome": "Suspect / Counterfeit Warning"
+    },
+    {
+      "batchCode": "UNKNOWN-999",
+      "expectedOutcome": "Product Not Found"
+    }
+  ],
+  "sampleMockOrders": [
+    {
+      "orderId": "ORD-2026-101",
+      "orderType": "Individual",
+      "vslaGroupName": null,
+      "batchCode": "SEED-UG-2026-0042",
+      "quantity": 2,
+      "totalUGX": 36000,
+      "paymentMethod": "MTN Mobile Money (Mock)",
+      "mockPhone": "0772000111",
+      "status": "Completed"
+    },
+    {
+      "orderId": "ORD-2026-102",
+      "orderType": "Group / VSLA Bulk Order",
+      "vslaGroupName": "Bududa Women Farmers VSLA",
+      "batchCode": "FERT-UG-2026-0118",
+      "quantity": 5,
+      "totalUGX": 725000,
+      "paymentMethod": "Airtel Money (Mock)",
+      "mockPhone": "0752000222",
+      "status": "Ready for pickup"
+    }
+  ]
+}
