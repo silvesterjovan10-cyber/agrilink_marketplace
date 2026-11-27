@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriLink – Verified Farm Inputs Marketplace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand-block" id="brandLogo" title="AgriLink">
+          <img src="logo.png" alt="AgriLink" class="brand-logo-img" />
+        </div>
+        <p class="login-subtitle">Verified Farm Inputs Marketplace</p>
+      </div>
+
+      <!-- FARMER LOGIN (default) -->
+      <div id="farmerLoginView">
+        <h2 class="login-title">Farmer Sign In</h2>
+
+        <form id="farmerLoginForm" onsubmit="handleFarmerLogin(event)">
+          <div class="form-group">
+            <label for="farmerName">Full Name</label>
+            <input type="text" id="farmerName" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="farmerPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="farmerPassword" placeholder="Enter your password" required />
+              <button type="button" class="toggle-pass" onclick="togglePassword('farmerPassword', this)">Show</button>
+            </div>
+          </div>
+          <div id="farmerLoginError" class="error-msg" style="display:none"></div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+
+        <p class="switch-link">
+          New farmer? <a href="#" onclick="showRegister(); return false;">Create an account</a>
+        </p>
+
+        <p class="admin-link" id="secretAdminTrigger" style="opacity:0;height:0;overflow:hidden;margin:0;padding:0;">
+          <a href="#" onclick="showAdminLogin(); return false;">Admin</a>
+        </p>
+      </div>
+
+      <!-- FARMER REGISTER -->
+      <div id="farmerRegisterView" style="display:none">
+        <h2 class="login-title">Create Farmer Account</h2>
+
+        <form id="registerForm" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" placeholder="Choose a password" required minlength="4" />
+              <button type="button" class="toggle-pass" onclick="togglePassword('regPassword', this)">Show</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regPassword2">Confirm Password</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword2" placeholder="Confirm password" required />
+              <button type="button" class="toggle-pass" onclick="togglePassword('regPassword2', this)">Show</button>
+            </div>
+          </div>
+          <div id="registerError" class="error-msg" style="display:none"></div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+
+        <p class="switch-link">
+          Already have an account? <a href="#" onclick="showFarmerLogin(); return false;">Sign in</a>
+        </p>
+      </div>
+
+      <!-- ADMIN LOGIN -->
+      <div id="adminLoginView" style="display:none">
+        <h2 class="login-title">Admin / Dealer Sign In</h2>
+
+        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label for="adminName">Admin Name</label>
+            <input type="text" id="adminName" placeholder="Enter admin name" required />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="adminPassword" placeholder="Enter admin password" required />
+              <button type="button" class="toggle-pass" onclick="togglePassword('adminPassword', this)">Show</button>
+            </div>
+          </div>
+          <div id="adminLoginError" class="error-msg" style="display:none"></div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In as Admin</button>
+        </form>
+
+        <p class="switch-link">
+          <a href="#" onclick="showFarmerLogin(); return false;">← Back to Farmer Login</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+<!-- ===================== MAIN APP (hidden until login) ===================== -->
+  <div id="appShell" class="app-shell" style="display:none">
+
+    <!-- Top Navigation -->
+    <header class="app-header">
+      <div class="header-left">
+        <img src="logo.png" alt="AgriLink" class="header-logo-img" />
+        <span id="roleBadge" class="role-badge">Farmer</span>
+      </div>
+      <div class="header-right">
+        <span id="userDisplay" class="user-display"></span>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- Side Navigation -->
+    <div class="app-body">
+      <aside class="sidebar" id="sidebar">
+        <!-- Farmer menu -->
+        <nav id="farmerNav" class="side-nav">
+          <a href="#" class="nav-item active" data-page="farmer-dashboard" onclick="return navigate('farmer-dashboard', event)">
+            <span class="nav-icon">▦</span> Dashboard
+          </a>
+          <a href="#" class="nav-item" data-page="verify" onclick="return navigate('verify', event)">
+            <span class="nav-icon">◎</span> Verify Product
+          </a>
+          <a href="#" class="nav-item" data-page="catalog" onclick="return navigate('catalog', event)">
+            <span class="nav-icon">☰</span> Browse Inputs
+          </a>
+          <a href="#" class="nav-item" data-page="cart" onclick="return navigate('cart', event)">
+            <span class="nav-icon">🛒</span> Cart <span id="cartBadge" class="nav-badge">0</span>
+          </a>
+          <a href="#" class="nav-item" data-page="orders" onclick="return navigate('orders', event)">
+            <span class="nav-icon">📋</span> My Orders
+          </a>
+          <a href="#" class="nav-item" data-page="help" onclick="return navigate('help', event)">
+            <span class="nav-icon">?</span> How it works
+          </a>
+        </nav>
+
+        <!-- Admin menu -->
+        <nav id="adminNav" class="side-nav" style="display:none">
+          <a href="#" class="nav-item active" data-page="admin-dashboard" onclick="return navigate('admin-dashboard', event)">
+            <span class="nav-icon">▦</span> Dashboard
+          </a>
+          <a href="#" class="nav-item" data-page="admin-products" onclick="return navigate('admin-products', event)">
+            <span class="nav-icon">☰</span> Products
+          </a>
+          <a href="#" class="nav-item" data-page="admin-orders" onclick="return navigate('admin-orders', event)">
+            <span class="nav-icon">📋</span> All Orders
+          </a>
+          <a href="#" class="nav-item" data-page="admin-verifications" onclick="return navigate('admin-verifications', event)">
+            <span class="nav-icon">◎</span> Verifications
+          </a>
+          <a href="#" class="nav-item" data-page="admin-dealers" onclick="return navigate('admin-dealers', event)">
+            <span class="nav-icon">👤</span> Dealers
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Content Area -->
+      <main class="content" id="content">
+
+        <!-- ========== FARMER DASHBOARD ========== -->
+        <section id="page-farmer-dashboard" class="page">
+          <div class="page-header">
+            <h1>Welcome back, <span id="farmerName">Farmer</span></h1>
+            <p class="page-desc">Verify inputs before you buy. Protect your season.</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-value" id="statOrders">0</div>
+              <div class="stat-label">Total Orders</div>
+            </div>
+            <div class="stat-card clickable" onclick="return navigate('cart', event)" title="Open cart">
+              <div class="stat-value" id="statCart">0</div>
+              <div class="stat-label">Items in Cart →</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statVerified">0</div>
+              <div class="stat-label">Products Verified</div>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="btn btn-primary" onclick="return navigate('catalog', event)">Browse & Buy Inputs</button>
+            <button class="btn btn-outline" onclick="return navigate('verify', event)">Verify a Product</button>
+            <button class="btn btn-outline" onclick="return navigate('cart', event)">View Cart</button>
+            <button class="btn btn-outline" onclick="return navigate('orders', event)">My Orders</button>
+          </div>
+
+          <div class="section-block">
+            <h2>Recent Orders</h2>
+            <div id="recentOrdersList" class="order-list-compact"></div>
+          </div>
+        </section>
+
+        <!-- ========== VERIFY ========== -->
+        <section id="page-verify" class="page">
+          <div class="page-header">
+            <h1>Verify Product Authenticity</h1>
+            <p class="page-desc">Scan the QR code on the pack or type the batch code. You verify before you buy.</p>
+          </div>
+
+          <div class="card verify-card">
+            <div class="verify-methods">
+              <button type="button" class="btn btn-primary" onclick="simulateQRScan()">
+                📷 Scan QR Code
+              </button>
+              <span class="or-divider">or enter code manually</span>
+            </div>
+
+            <div class="form-group" style="margin-top:1rem">
+              <label for="batchInput">Batch / QR Code</label>
+              <input type="text" id="batchInput" placeholder="e.g. SEED-UG-2026-0042" />
+            </div>
+            <button class="btn btn-outline" onclick="verifyProduct()">Check Authenticity</button>
+          </div>
+
+          <div id="verifyResult" class="verify-result" style="display:none"></div>
+
+          <div class="hint-box">
+            <strong>How it works:</strong> At the shop, scan the QR on the pack or type the batch code. 
+            Genuine products show a green confirmation and can be added to your cart.<br><br>
+            <strong>Demo codes:</strong><br>
+            Genuine: <code>SEED-UG-2026-0042</code> · <code>FERT-UG-2026-0118</code> · <code>PEST-UG-2026-0077</code><br>
+            Fake / Unknown: <code>FAKE-123</code> · <code>UNKNOWN-999</code>
+          </div>
+        </section>
+
+        <!-- ========== CATALOG ========== -->
+        <section id="page-catalog" class="page">
+          <div class="page-header">
+            <h1>Browse Verified Inputs</h1>
+            <p class="page-desc">All listed products have registered batch codes.</p>
+          </div>
+
+          <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="Search by name or batch code..." oninput="filterCatalog()" />
+            <select id="categoryFilter" onchange="filterCatalog()">
+              <option value="all">All Categories</option>
+              <option value="Seeds">Seeds</option>
+              <option value="Fertiliser">Fertiliser</option>
+              <option value="Pesticide">Pesticide</option>
+            </select>
+          </div>
+
+          <div id="catalogGrid" class="product-grid"></div>
+        </section>
+
+        <!-- ========== CART ========== -->
+        <section id="page-cart" class="page">
+          <div class="page-header">
+            <h1>Shopping Cart</h1>
+          </div>
+
+          <div class="card">
+            <div class="order-type-toggle">
+              <label class="radio-label">
+                <input type="radio" name="orderType" value="individual" checked onchange="toggleGroupName()" /> Individual Order
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="orderType" value="group" onchange="toggleGroupName()" /> Group / VSLA Bulk Order
+              </label>
+            </div>
+
+            <div id="groupNameWrap" class="form-group" style="display:none">
+              <label for="groupName">VSLA / Group name</label>
+              <input type="text" id="groupName" placeholder="e.g. Naboa Farmers VSLA" />
+            </div>
+
+            <div id="cartItems"></div>
+            <div id="cartEmpty" class="empty-state">Your cart is empty.</div>
+
+            <div id="cartFooter" class="cart-footer" style="display:none">
+              <div class="cart-total">Total: <strong id="cartTotal">UGX 0</strong></div>
+              <div class="cart-actions">
+                <button class="btn btn-outline" onclick="clearCart()">Clear Cart</button>
+                <button class="btn btn-primary" onclick="navigate('checkout')">Proceed to Checkout</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== CHECKOUT ========== -->
+        <section id="page-checkout" class="page">
+          <div class="page-header">
+            <h1>Checkout</h1>
+            <p class="page-desc">Mock payment only. No real mobile money or card details are collected.</p>
+          </div>
+
+          <div class="card checkout-card">
+            <div class="summary-row">
+              <span>Order Type</span>
+              <strong id="checkoutType">Individual</strong>
+            </div>
+            <div class="summary-row" id="checkoutGroupRow" style="display:none">
+              <span>VSLA / Group</span>
+              <strong id="checkoutGroupName">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Total Amount</span>
+              <strong id="checkoutAmount" class="amount">UGX 0</strong>
+            </div>
+
+            <div class="form-group">
+              <label>Payment Method (Mock)</label>
+              <select id="paymentMethod">
+                <option value="mtn">MTN Mobile Money</option>
+                <option value="airtel">Airtel Money</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" id="payPhone" value="0772000111" />
+            </div>
+
+            <div class="checkout-actions">
+              <button class="btn btn-outline" onclick="return navigate('cart', event)">Back to Cart</button>
+              <button class="btn btn-primary" onclick="placeOrder()">Confirm & Pay (Mock)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== ORDER SUCCESS ========== -->
+        <section id="page-order-success" class="page">
+          <div class="page-header">
+            <h1>Payment successful</h1>
+            <p class="page-desc">Your mock payment was recorded. Keep your order ID for reference.</p>
+          </div>
+          <div class="card success-card">
+            <div class="success-icon">✓</div>
+            <p class="success-title">Order placed successfully</p>
+            <div class="summary-row">
+              <span>Order ID</span>
+              <strong id="successOrderId">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Amount</span>
+              <strong id="successAmount">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Type</span>
+              <strong id="successType">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Status</span>
+              <strong>Processing</strong>
+            </div>
+            <p class="success-note">You will see status updates under My Orders (Processing → Ready for pickup → Completed).</p>
+            <div class="checkout-actions" style="margin-top:1.25rem">
+              <button class="btn btn-primary" onclick="return navigate('orders', event)">View My Orders</button>
+              <button class="btn btn-outline" onclick="return navigate('catalog', event)">Continue shopping</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== ORDERS (Farmer) ========== -->
+        <section id="page-orders" class="page">
+          <div class="page-header">
+            <h1>My Orders</h1>
+          </div>
+          <div id="ordersList"></div>
+          <div id="ordersEmpty" class="empty-state">No orders yet.</div>
+        </section>
+
+        <!-- ========== ADMIN DASHBOARD ========== -->
+        <section id="page-admin-dashboard" class="page">
+          <div class="page-header">
+            <h1>Admin Dashboard</h1>
+            <p class="page-desc">Overview of products, orders and verification activity.</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-value" id="adminStatProducts">0</div>
+              <div class="stat-label">Registered Products</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="adminStatOrders">0</div>
+              <div class="stat-label">Total Orders</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="adminStatVerifications">0</div>
+              <div class="stat-label">Verifications</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="adminStatRevenue">UGX 0</div>
+              <div class="stat-label">Order Value (Mock)</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="section-block">
+              <h2>Recent Orders</h2>
+              <div id="adminRecentOrders"></div>
+            </div>
+            <div class="section-block">
+              <h2>Recent Verifications</h2>
+              <div id="adminRecentVerifications"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== ADMIN PRODUCTS ========== -->
+        <section id="page-admin-products" class="page">
+          <div class="page-header">
+            <h1>Product Catalogue</h1>
+            <button class="btn btn-primary btn-sm" onclick="showAddProductForm()">+ Add Product</button>
+          </div>
+
+          <div id="addProductForm" class="card form-card" style="display:none">
+            <h3>Add New Product</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="newName" placeholder="e.g. Longe 5 Maize Seed" />
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select id="newCategory">
+                  <option>Seeds</option>
+                  <option>Fertiliser</option>
+                  <option>Pesticide</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Batch Code</label>
+                <input type="text" id="newBatch" placeholder="SEED-UG-2026-XXXX" />
+              </div>
+              <div class="form-group">
+                <label>Price (UGX)</label>
+                <input type="number" id="newPrice" placeholder="28000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Dealer</label>
+              <input type="text" id="newDealer" placeholder="Dealer name" />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-outline" onclick="hideAddProductForm()">Cancel</button>
+              <button class="btn btn-primary" onclick="addProduct()">Save Product</button>
+            </div>
+          </div>
+
+          <div id="adminProductTable" class="table-wrap"></div>
+        </section>
+
+        <!-- ========== ADMIN ORDERS ========== -->
+        <section id="page-admin-orders" class="page">
+          <div class="page-header">
+            <h1>All Orders</h1>
+          </div>
+          <div id="adminOrdersList"></div>
+        </section>
+
+        <!-- ========== ADMIN VERIFICATIONS ========== -->
+        <section id="page-admin-verifications" class="page">
+          <div class="page-header">
+            <h1>Verification Log</h1>
+            <p class="page-desc">All authenticity checks performed by users.</p>
+          </div>
+          <div id="adminVerifyLog" class="table-wrap"></div>
+        </section>
+
+        <!-- ========== ADMIN DEALERS ========== -->
+        <section id="page-admin-dealers" class="page">
+          <div class="page-header">
+            <h1>Registered Dealers</h1>
+          </div>
+          <div class="dealer-grid" id="dealerGrid"></div>
+        </section>
+
+
+        <!-- ========== HELP ========== -->
+        <section id="page-help" class="page">
+          <div class="page-header">
+            <h1>How AgriLink Works</h1>
+            <p class="page-desc">Simple steps to buy genuine farm inputs with confidence.</p>
+          </div>
+          <div class="card" style="max-width:640px">
+            <ol style="padding-left:1.25rem;line-height:1.8">
+              <li><strong>Browse or verify</strong> – Open Browse Inputs to see registered products, or go to Verify Product at the shop.</li>
+              <li><strong>Scan or type the code</strong> – Use Scan QR Code or enter the batch code printed on the pack.</li>
+              <li><strong>Check the result</strong> – Genuine means safe to buy. Suspect or Not found means do not purchase.</li>
+              <li><strong>Add to cart</strong> – Add verified items. Choose individual or group (VSLA) order.</li>
+              <li><strong>Pay (mock)</strong> – Complete checkout with simulated MTN or Airtel Money. No real money is taken.</li>
+              <li><strong>Track your order</strong> – Status moves from Processing → Ready → Completed. Rate after completion.</li>
+            </ol>
+            <p style="margin-top:1.25rem;color:var(--gray-600);font-size:0.9rem">
+              Dealers stock verified products. You verify authenticity yourself before paying.
+              Verify products before you buy. Use Scan QR or enter the batch code on the pack.
+            </p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
